@@ -8,6 +8,7 @@ import './style.scss';
 import BlankSlate from '@givewp/components/ListTable/BlankSlate';
 import ProductRecommendations from '@givewp/components/ListTable/ProductRecommendations';
 import { StatConfig } from '@givewp/components/ListTable/ListTableStats/ListTableStats';
+import filterByOptions from '../constants/filterByOptions';
 
 declare global {
     interface Window {
@@ -41,6 +42,11 @@ const donorsFilters: Array<FilterConfig> = [
         text: __('Name, Email, or Donor ID', 'give'),
         ariaLabel: __('Search donors', 'give'),
     },
+    {
+        name: 'filterBy',
+        type: 'filterby',
+        groupedOptions: filterByOptions,
+    }
 ];
 
 const donorsBulkActions: Array<BulkActionsConfig> = [
@@ -121,7 +127,7 @@ const recommendation = (
  * then this config must use those same keys: "donorsCount", "oneTimeDonorsCount", "subscribersCount".
  * Missing or mismatched keys will result in empty/undefined values in the UI.
  *
- * @unreleased
+ * @since 4.11.0
  */
 const statsConfig: Record<string, StatConfig> = {
     donorsCount: { label: __('Number of Donors', 'give')},
